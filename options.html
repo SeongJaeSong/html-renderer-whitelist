@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>HTML Renderer · 화이트리스트</title>
+<style>
+  :root{
+    --brand:#313aa0; --ink:#0f172a; --muted:#64748b;
+    --line:#e6e8f0; --bg:#f7f8fc; --card:#ffffff; --soft:#f1f3fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,system-ui,"Segoe UI",sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:40px 24px;}
+  .head{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .logo{
+    width:32px; height:32px; border-radius:8px; background:var(--brand);
+    color:#fff; font-weight:800; font-size:14px; font-family:monospace;
+    display:flex; align-items:center; justify-content:center;
+  }
+  h1{font-size:20px; margin:0;}
+  .sub{color:var(--muted); font-size:13px; margin:0 0 28px 44px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px; margin-bottom:18px;
+  }
+  .card h2{font-size:14px; margin:0 0 14px; color:var(--muted); font-weight:700;
+    text-transform:uppercase; letter-spacing:.04em;}
+  .row{
+    display:flex; align-items:center; gap:10px; padding:10px 12px;
+    background:var(--soft); border-radius:9px; margin-bottom:8px;
+    font-family:monospace; font-size:13px; word-break:break-all;
+  }
+  .row code{flex:1;}
+  .tag{font-size:10px; color:var(--muted); font-family:inherit; background:#fff;
+    border:1px solid var(--line); padding:1px 7px; border-radius:20px;}
+  .del{
+    appearance:none; border:0; background:#fff; border:1px solid var(--line);
+    color:#b91c1c; cursor:pointer; border-radius:7px; padding:4px 10px;
+    font-size:12px; font-weight:600;
+  }
+  .del:hover{background:#fef2f2;}
+  .add{display:flex; gap:8px; margin-top:14px;}
+  input{
+    flex:1; border:1px solid var(--line); border-radius:9px; padding:10px 12px;
+    font-size:13px; font-family:monospace; outline:none;
+  }
+  input:focus{border-color:var(--brand);}
+  .btn{
+    appearance:none; border:0; background:var(--brand); color:#fff; cursor:pointer;
+    border-radius:9px; padding:10px 18px; font-size:13px; font-weight:700;
+  }
+  .btn:hover{filter:brightness(1.08);}
+  .hint{font-size:12px; color:var(--muted); margin-top:10px;}
+  .hint code{background:var(--soft); padding:1px 6px; border-radius:5px;}
+  .msg{font-size:12.5px; color:#0f766e; min-height:18px; margin-top:6px;}
+  .empty{color:var(--muted); font-size:13px; padding:6px 2px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="logo">&lt;/&gt;</div>
+      <h1>HTML Renderer</h1>
+    </div>
+    <p class="sub">여기 등록된 URL에서는 텍스트로 내려오는 HTML이 자동으로 렌더링됩니다.</p>
+
+    <div class="card">
+      <h2>화이트리스트</h2>
+      <div id="list"></div>
+      <div class="add">
+        <input id="input" placeholder="예: slack-files.com  또는  *://example.com/path/*" />
+        <button class="btn" id="addBtn">추가</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <p class="hint">
+        도메인만 입력하면 <code>*://도메인/*</code> 패턴으로 자동 변환됩니다.
+        추가 시 해당 사이트 접근 권한을 한 번 묻습니다(허용해야 자동 렌더링 동작).
+      </p>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

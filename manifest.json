@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "HTML Renderer (Whitelist)",
+  "version": "1.0.0",
+  "description": "텍스트로 내려오는 HTML 파일(예: Slack 파일 링크)을 화이트리스트에 등록된 URL에서 자동 렌더링합니다.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "*://slack-files.com/*",
+    "*://*.slack-files.com/*"
+  ],
+  "optional_host_permissions": ["*://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HTML Renderer"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
